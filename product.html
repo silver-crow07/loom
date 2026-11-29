@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Loom Rugs | Product</title>
+  <meta name="description" content="Loom Rugs product detail — artisanal heritage, hand-knotted excellence." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed-dim selection:text-primary">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="pt-32 pb-section-gap">
+    <div id="product-root">
+      <!-- rendered by initPage -->
+    </div>
+  </main>
+
+  <!-- Lightbox (shared markup) -->
+  <div id="light-box" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <img id="lb-image" alt="" />
+    <button class="lb-btn lb-close" data-lb-close aria-label="Close viewer"><span class="material-symbols-outlined">close</span></button>
+    <button class="lb-btn lb-prev" data-lb-prev aria-label="Previous image"><span class="material-symbols-outlined">arrow_back</span></button>
+    <button class="lb-btn lb-next" data-lb-next aria-label="Next image"><span class="material-symbols-outlined">arrow_forward</span></button>
+    <span class="lb-counter" id="lb-counter"></span>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      var data = window.LOOM.data;
+      var root = document.getElementById("product-root");
+      var params = new URLSearchParams(location.search);
+      var id = params.get("id");
+      var product = data.products.filter(function (p) { return p.id === id; })[0] || data.products[0];
+      if (!product) return;
+
+      var cat = window.LOOM.categoryById(product.category);
+      document.title = product.name + " | Loom Rugs";
+
+      var gallery = (product.gallery && product.gallery.length) ? product.gallery.slice() : [product.image];
+      if (gallery.indexOf(product.image) === -1) gallery.unshift(product.image);
+
+      var idx = 0;      // active gallery index
+      var dim = 0;      // selected dimension
+
+      /* ---------- markup ---------- */
+      var thumbs = gallery.map(function (src, i) {
+        return '<button class="thumb group' + (i === 0 ? " is-active" : "") + '" data-thumb="' + i + '" aria-label="View image ' + (i + 1) + '">' +
+          '<img src="' + src + '" alt="" loading="lazy" /></button>';
+      }).join("");
+
+      var specs = (product.specs || []).map(function (s) {
+        return '<div class="flex justify-between items-baseline gap-6 py-4 border-b border-outline-variant/30">' +
+          '<span class="kicker shrink-0">' + window.LOOM.esc(s.label) + "</span>" +
+          '<span class="text-right text-[15px] text-on-surface">' + s.value + "</span></div>";
+      }).join("");
+
+      var dims = (product.dimensions || []).map(function (d, i) {
+        return '<button class="chip' + (i === 0 ? " is-active" : "") + '" data-dim="' + i + '" aria-pressed="' + (i === 0) + '">' + window.LOOM.esc(d) + "</button>";
+      }).join("");
+
+      var features = (product.features || []).map(function (f, i) {
+        return '<article data-reveal style="--d:' + (i * 130) + 'ms">' +
+          '<span class="material-symbols-outlined text-secondary text-3xl mb-5 block">' + f.icon + "</span>" +
+          '<h3 class="display-sm mb-4">' + window.LOOM.esc(f.title) + "</h3>" +
+          '<p class="body-copy">' + window.LOOM.esc(f.text) + "</p></article>";
+      }).join("");
+
+      var craft = product.craft || { title: "The Craft", text: [] };
+      var craftParas = craft.text.map(function (t) { return "<p>" + window.LOOM.esc(t) + "</p>"; }).join("");
+
+      // Related: same category first, then fill from others
+      var same = data.products.filter(function (p) { return p.id !== product.id && p.category === product.category; });
+      var others = data.products.filter(function (p) { return p.id !== product.id && p.category !== product.category; });
+      var related = same.concat(others).slice(0, 4);
+      var relatedHtml = related.map(function (p) { return window.LOOM.productCard(p); }).join("");
+
+      // prev / next in archive
+      var flat = data.products;
+      var pos = flat.findIndex(function (p) { return p.id === product.id; });
+      var next = flat[(pos + 1) % flat.length];
+
+      root.innerHTML =
+        /* Breadcrumb + hero */
+        '<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">' +
+          '<nav aria-label="Breadcrumb" class="mb-10" data-reveal="fade">' +
+            '<ol class="flex flex-wrap items-center gap-2 kicker">' +
+              '<li><a class="hover:text-primary transition-colors" href="index.html">Home</a></li>' +
+              '<li aria-hidden="true">/</li>' +
+              '<li><a class="hover:text-primary transition-colors" href="collections.html">Collections</a></li>' +
+              '<li aria-hidden="true">/</li>' +
+              '<li><a class="hover:text-primary transition-colors" href="collections.html?cat=' + product.category + '">' + window.LOOM.esc(cat.name) + "</a></li>" +
+              '<li aria-hidden="true">/</li>' +
+              '<li style="color:#041525">' + window.LOOM.esc(product.name) + "</li>" +
+            "</ol>" +
+          "</nav>" +
+
+          '<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">' +
+            /* Gallery */
+            '<div class="lg:col-span-7 xl:col-span-8">' +
+              '<div class="media media--zoom relative cursor-zoom-in aspect-[4/5] md:aspect-[5/4]" id="main-zoom" data-reveal="clip" role="button" tabindex="0" aria-label="Open larger image">' +
+                '<img id="main-image" src="' + gallery[0] + '" alt="' + window.LOOM.esc(product.name) + '" />' +
+                '<span class="absolute bottom-5 left-5 bg-surface/70 backdrop-blur-sm px-4 py-3 border border-outline-variant/30">' +
+                  '<span class="kicker kicker--ink">' + window.LOOM.esc(product.badge || "Archive Piece") + "</span></span>" +
+                '<span class="absolute top-5 right-5 px-3 py-2 kicker" style="background:rgba(4,21,37,.75);color:#faf9f7">Hover to zoom · Click to enlarge</span>' +
+              "</div>" +
+              '<div class="grid grid-cols-4 sm:grid-cols-5 gap-3 mt-4" id="thumbs">' + thumbs + "</div>" +
+            "</div>" +
+
+            /* Details */
+            '<div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-32" data-reveal style="--d:120ms">' +
+              '<span class="kicker block mb-4">' + window.LOOM.esc(cat.name) + " Collection</span>" +
+              '<h1 class="display-lg mb-6">' + window.LOOM.esc(product.name) + "</h1>" +
+              '<p class="body-copy italic border-l-2 border-secondary pl-5 py-1 mb-8" style="font-family:\'Playfair Display\',serif;font-size:18px;line-height:1.7">' + window.LOOM.esc(product.tagline) + "</p>" +
+              '<p class="text-lg mb-8" style="color:#041525">From ' + window.LOOM.formatPrice(product.price) + "</p>" +
+
+              '<div class="mb-10">' + specs + "</div>" +
+
+              (product.dimensions && product.dimensions.length ?
+                '<div class="mb-10">' +
+                  '<span class="kicker block mb-4">Select Dimensions</span>' +
+                  '<div class="flex flex-wrap gap-3" id="dims">' + dims + "</div>" +
+                "</div>" : "") +
+
+              '<div class="flex flex-col gap-4">' +
+                '<a class="btn btn--solid btn--block" href="inquiry.html?product=' + encodeURIComponent(product.id) + '">' +
+                  'Inquire for Details<span class="material-symbols-outlined">arrow_forward</span></a>' +
+                '<div class="flex flex-col sm:flex-row gap-4">' +
+                  '<button class="btn btn--ghost flex-1" data-share>Share<span class="material-symbols-outlined">share</span></button>' +
+                  '<a class="btn btn--ghost flex-1" href="collections.html?cat=' + product.category + '">View Collection</a>' +
+                "</div>" +
+              "</div>" +
+              '<p class="form-note mt-5">Bespoke sizing available · Lead time 12–16 weeks · Each rug is made to order.</p>' +
+
+              '<div class="flex items-center gap-6 mt-8 pt-8 border-t border-outline-variant/30">' +
+                '<span class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-xl">auto_awesome</span><span class="kicker">Sustainably Sourced</span></span>' +
+                '<span class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-xl">local_shipping</span><span class="kicker">Global Shipping</span></span>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+
+        /* Craftsmanship features */
+        '<section class="mt-section-gap bg-surface-container-low py-24">' +
+          '<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">' +
+            '<div class="mb-16 max-w-2xl" data-reveal>' +
+              '<span class="kicker block mb-5">Craftsmanship</span>' +
+              '<h2 class="display-md">The making of ' + window.LOOM.esc(product.name) + "</h2>" +
+            "</div>" +
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">' + features + "</div>" +
+          "</div>" +
+        "</section>" +
+
+        /* Craft story */
+        '<section class="mt-section-gap max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-gutter items-center">' +
+          '<div class="md:order-2 md:col-span-6" data-reveal="clip">' +
+            '<div class="media media--zoom aspect-video">' +
+              '<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpz3Ls3bkM4a8zZl9Ow6vqVJphsoNXquZTtgT4R311Z4YjLz5Qk1KWRbB1JJtPQmdK7w5SNGYMVxxZgYTAGLSRMraPMdlklmtrNg3phQ_oBqGKRZazC4fkTWAUElqAXwxqQ02zI0mhuCM0aMRddc8H3YX7BkjwnpTLq1o0I_YIMNKs-Obe4vw-H6IkBfOTdcUmDd2SSjtCvCOsij-culTZTcUF-Sc7Q9EdoNwixOehnHh2YRnjIKmOAVgtssf2Nvjej2DISTk0jRTV" alt="Artisan working at the vertical loom" loading="lazy" />' +
+            "</div>" +
+          "</div>" +
+          '<div class="md:order-1 md:col-span-5 md:col-start-1" data-reveal style="--d:150ms">' +
+            '<span class="kicker block mb-5">The Story</span>' +
+            '<h2 class="display-md mb-8">' + window.LOOM.esc(craft.title) + "</h2>" +
+            '<div class="body-copy">' + craftParas + "</div>" +
+            '<div class="mt-10"><a class="link-sweep" href="craft.html">Explore Our Provenance<span class="material-symbols-outlined">north_east</span></a></div>' +
+          "</div>" +
+        "</section>" +
+
+        /* Related + next */
+        '<section class="mt-section-gap pt-16 border-t border-outline-variant/40 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">' +
+          '<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12" data-reveal>' +
+            "<div>" +
+              '<span class="kicker block mb-4">You may also admire</span>' +
+              '<h2 class="display-md">Similar <em>Creations</em></h2>' +
+            "</div>" +
+            '<div class="flex items-center gap-6">' +
+              '<a class="link-sweep" href="collections.html?cat=' + product.category + '">All ' + window.LOOM.esc(cat.name) + '<span class="material-symbols-outlined">arrow_forward</span></a>' +
+              '<div class="hidden sm:flex gap-3">' +
+                '<button class="icon-btn border border-outline-variant" data-scroll="-1" aria-label="Scroll related left"><span class="material-symbols-outlined">arrow_back</span></button>' +
+                '<button class="icon-btn border border-outline-variant" data-scroll="1" aria-label="Scroll related right"><span class="material-symbols-outlined">arrow_forward</span></button>' +
+              "</div>" +
+            "</div>" +
+          "</div>" +
+          '<div class="overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile md:-mx-margin-desktop md:px-margin-desktop pb-4" id="related-scroll">' +
+            '<div class="flex gap-8 w-max pr-4">' + relatedHtml + "</div>" +
+          "</div>" +
+          '<div class="mt-16 flex items-center justify-between border-t border-outline-variant/40 pt-8">' +
+            '<span class="kicker">Next in the archive</span>' +
+            '<a class="link-sweep" href="product.html?id=' + encodeURIComponent(next.id) + '">' + window.LOOM.esc(next.name) + '<span class="material-symbols-outlined">arrow_forward</span></a>' +
+          "</div>" +
+        "</section>";
+
+      /* ---------- gallery: thumbnails ---------- */
+      var mainImg = document.getElementById("main-image");
+      var thumbBtns = root.querySelectorAll("[data-thumb]");
+      function setImage(i) {
+        idx = (i + gallery.length) % gallery.length;
+        mainImg.style.opacity = "0";
+        setTimeout(function () {
+          mainImg.src = gallery[idx];
+          mainImg.style.opacity = "1";
+        }, 180);
+        thumbBtns.forEach(function (b, bi) {
+          b.classList.toggle("is-active", bi === idx);
+        });
+        updateLb();
+      }
+      mainImg.style.transition = "opacity .35s ease";
+      thumbBtns.forEach(function (b) {
+        b.addEventListener("click", function () { setImage(Number(b.getAttribute("data-thumb"))); });
+      });
+
+      /* ---------- zoom on hover ---------- */
+      var zoom = document.getElementById("main-zoom");
+      zoom.addEventListener("mousemove", function (e) {
+        var r = zoom.getBoundingClientRect();
+        mainImg.style.transformOrigin =
+          ((e.clientX - r.left) / r.width * 100) + "% " +
+          ((e.clientY - r.top) / r.height * 100) + "%";
+        mainImg.style.transform = "scale(1.7)";
+      });
+      zoom.addEventListener("mouseleave", function () {
+        mainImg.style.transform = "scale(1)";
+        mainImg.style.transformOrigin = "center center";
+      });
+
+      /* ---------- lightbox ---------- */
+      var lb = document.getElementById("light-box");
+      var lbImg = document.getElementById("lb-image");
+      var lbCounter = document.getElementById("lb-counter");
+      function updateLb() {
+        lbImg.src = gallery[idx];
+        lbImg.alt = product.name + " — image " + (idx + 1);
+        lbCounter.textContent = (idx + 1) + " / " + gallery.length;
+      }
+      function openLb() { updateLb(); lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
+      function closeLb() { lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+      zoom.addEventListener("click", openLb);
+      zoom.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(); } });
+      lb.querySelector("[data-lb-close]").addEventListener("click", closeLb);
+      lb.querySelector("[data-lb-prev]").addEventListener("click", function (e) { e.stopPropagation(); setImage(idx - 1); });
+      lb.querySelector("[data-lb-next]").addEventListener("click", function (e) { e.stopPropagation(); setImage(idx + 1); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener("keydown", function (e) {
+        if (!lb.classList.contains("is-open")) return;
+        if (e.key === "Escape") closeLb();
+        if (e.key === "ArrowLeft") setImage(idx - 1);
+        if (e.key === "ArrowRight") setImage(idx + 1);
+      });
+
+      /* ---------- dimensions ---------- */
+      root.querySelectorAll("[data-dim]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          dim = Number(b.getAttribute("data-dim"));
+          root.querySelectorAll("[data-dim]").forEach(function (x) {
+            x.classList.remove("is-active");
+            x.setAttribute("aria-pressed", "false");
+          });
+          b.classList.add("is-active");
+          b.setAttribute("aria-pressed", "true");
+        });
+      });
+
+      /* ---------- share ---------- */
+      var shareBtn = root.querySelector("[data-share]");
+      shareBtn.addEventListener("click", function () {
+        var shareData = {
+          title: product.name + " | Loom Rugs",
+          text: product.tagline,
+          url: location.href
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(function () { /* user cancelled */ });
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(location.href).then(function () {
+            window.LOOM.toast("Link copied to clipboard");
+          }).catch(function () {
+            window.LOOM.toast("Copy this page URL to share");
+          });
+        } else {
+          window.LOOM.toast("Copy this page URL to share");
+        }
+      });
+
+      /* ---------- related carousel ---------- */
+      var scroller = document.getElementById("related-scroll");
+      root.querySelectorAll("[data-scroll]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          scroller.scrollBy({ left: 420 * Number(b.getAttribute("data-scroll")), behavior: "smooth" });
+        });
+      });
+    };
+  </script>
+</body>
+</html>

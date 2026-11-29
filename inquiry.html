@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Loom Rugs | Inquire</title>
+  <meta name="description" content="Inquire about a Loom Rugs masterpiece, commission a bespoke piece, or request our printed portfolio." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="pt-32 pb-section-gap">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16 md:mb-24">
+      <div class="grid md:grid-cols-12 gap-gutter">
+        <div class="md:col-start-2 md:col-span-9">
+          <span class="kicker block mb-6" data-reveal>Correspondence</span>
+          <h1 class="display-xl mb-8" data-reveal style="--d:100ms">In<em>quire</em></h1>
+          <div class="rule mb-8" data-reveal style="--d:160ms"></div>
+          <p class="lede" data-reveal style="--d:220ms">
+            Tell us about your space, your story, or the piece that caught your eye.
+            Our curators respond to every inquiry within two working days.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ FORM + INFO ═══════════ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16" id="bespoke">
+      <!-- Form -->
+      <div class="lg:col-span-7" data-reveal>
+        <form id="inquiry-form" class="bg-surface-container-low p-7 md:p-12 border border-outline-variant/30" novalidate>
+          <div class="flex items-baseline justify-between mb-10">
+            <h2 class="display-sm">Send an Inquiry</h2>
+            <span class="count-note" id="form-step">All fields marked * required</span>
+          </div>
+
+          <!-- alerts -->
+          <div class="form-alert error mb-8" id="alert-error" role="alert"></div>
+          <div class="form-alert success mb-8" id="alert-success" role="status"></div>
+
+          <!-- selected product preview (hidden unless prefilled) -->
+          <div class="flex items-center gap-5 mb-10 pb-10 border-b border-outline-variant/30 hidden" id="product-preview">
+            <img alt="" id="preview-img" class="w-20 h-24 object-cover" />
+            <div>
+              <span class="kicker block mb-1">Inquiring about</span>
+              <p class="display-sm" id="preview-name"></p>
+              <p class="form-note" id="preview-price"></p>
+            </div>
+            <a href="collections.html" class="link-sweep ml-auto" id="preview-change">Change<span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 mb-10">
+            <div class="field" data-field="name">
+              <label for="f-name">Full Name *</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+              <span class="field-error" data-error> Please tell us your name (at least 2 characters).</span>
+            </div>
+            <div class="field" data-field="email">
+              <label for="f-email">Email *</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              <span class="field-error" data-error> Please enter a valid email address.</span>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="f-phone">Phone (optional)</label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000" />
+              <span class="field-error" data-error> Please enter a valid phone number.</span>
+            </div>
+            <div class="field" data-field="product">
+              <label for="f-product">Piece of Interest</label>
+              <select id="f-product" name="product">
+                <option value="">General inquiry</option>
+                <!-- options rendered by initPage -->
+              </select>
+              <span class="field-error" data-error></span>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <span class="kicker block mb-4">Inquiry Type</span>
+            <div class="flex flex-wrap gap-3" id="type-chips" role="group" aria-label="Inquiry type">
+              <button type="button" class="chip is-active" data-type="Collection" aria-pressed="true">Collection</button>
+              <button type="button" class="chip" data-type="Bespoke Commission" aria-pressed="false">Bespoke</button>
+              <button type="button" class="chip" data-type="Trade / Interior Designer" aria-pressed="false">Trade</button>
+              <button type="button" class="chip" data-type="Portfolio Request" aria-pressed="false">Portfolio</button>
+            </div>
+          </div>
+
+          <div class="field mb-10" data-field="message">
+            <label for="f-message">Your Message *</label>
+            <textarea id="f-message" name="message" rows="5" placeholder="Dimensions, room, timeline — anything that helps us help you." required></textarea>
+            <span class="field-error" data-error> Please write at least 10 characters so we can help properly.</span>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center gap-6">
+            <button type="submit" class="btn btn--solid group">
+              Send Inquiry<span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+            <p class="form-note">We reply within two working days. Your details stay private.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Info column -->
+      <div class="lg:col-span-5 space-y-8" data-reveal style="--d:150ms">
+        <div class="bg-primary text-on-primary p-10 on-dark">
+          <span class="kicker kicker--light block mb-5">Atelier Desk</span>
+          <h2 class="display-sm text-white mb-6">Speak with a Curator</h2>
+          <p class="body-copy mb-8" style="color:rgba(250,249,247,.75)">Prefer to talk it through? Our atelier desk is open Monday–Saturday, and our curators know every piece in the archive by heart.</p>
+          <ul class="space-y-5">
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined" style="color:#b7c8dd">mail</span>
+              <a class="hover:text-on-primary transition-colors" href="mailto:atelier@loomrugs.com">atelier@loomrugs.com</a>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined" style="color:#b7c8dd">call</span>
+              <a class="hover:text-on-primary transition-colors" href="tel:+911140001984">+91 11 4000 1984</a>
+            </li>
+            <li class="flex items-start gap-4">
+              <span class="material-symbols-outlined" style="color:#b7c8dd">schedule</span>
+              <span style="color:rgba(250,249,247,.75)">Mon – Sat, 10:00 – 18:00 IST</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="border border-outline-variant/40 p-10" id="showrooms">
+          <span class="kicker block mb-5">Visit</span>
+          <h2 class="display-sm text-primary mb-8">Showrooms</h2>
+          <div class="space-y-6">
+            <div class="group">
+              <p class="kicker mb-1" style="color:#041525">New Delhi</p>
+              <p class="body-copy">Mehrauli Heritage Lane, New Delhi 110030</p>
+              <a class="link-sweep mt-2" href="https://maps.google.com/?q=Mehrauli+New+Delhi" target="_blank" rel="noopener">Directions<span class="material-symbols-outlined">north_east</span></a>
+            </div>
+            <div class="h-[1px] bg-outline-variant/30"></div>
+            <div>
+              <p class="kicker mb-1" style="color:#041525">Bhaktapur Atelier</p>
+              <p class="body-copy">Pottery Square, Bhaktapur, Nepal — by appointment</p>
+            </div>
+            <div class="h-[1px] bg-outline-variant/30"></div>
+            <div>
+              <p class="kicker mb-1" style="color:#041525">Varanasi Weaving House</p>
+              <p class="body-copy">Loom District, Varanasi, UP 221001 — by appointment</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-secondary-container p-10" id="portfolio">
+          <span class="kicker block mb-4" style="color:#48667d">The Portfolio</span>
+          <p class="display-sm italic mb-4" style="color:#48667d">A printed archive, delivered to your door.</p>
+          <p class="body-copy mb-8" style="color:#384859">Request our seasonal catalogue of masterpieces — hand-bound, illustrated, and posted anywhere in the world.</p>
+          <button class="btn btn--solid" id="portfolio-cta" type="button">Request Portfolio<span class="material-symbols-outlined">arrow_forward</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      var data = window.LOOM.data;
+      var form = document.getElementById("inquiry-form");
+      var select = document.getElementById("f-product");
+      var params = new URLSearchParams(location.search);
+      var preselect = params.get("product") || "";
+      var pretype = (params.get("type") || "").toLowerCase();
+
+      /* ---------- product options ---------- */
+      data.products.forEach(function (p) {
+        var opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name + " — From " + window.LOOM.formatPrice(p.price);
+        select.appendChild(opt);
+      });
+
+      /* ---------- product preview card ---------- */
+      var preview = document.getElementById("product-preview");
+      function showPreview(productId) {
+        var p = data.products.filter(function (x) { return x.id === productId; })[0];
+        if (!p) { preview.classList.add("hidden"); return; }
+        document.getElementById("preview-img").src = p.image;
+        document.getElementById("preview-img").alt = p.name;
+        document.getElementById("preview-name").textContent = p.name;
+        document.getElementById("preview-price").textContent =
+          "From " + window.LOOM.formatPrice(p.price) + " · " + window.LOOM.categoryById(p.category).name;
+        document.getElementById("preview-change").href = "product.html?id=" + encodeURIComponent(p.id);
+        document.getElementById("preview-change").firstChild.textContent = "View piece";
+        preview.classList.remove("hidden");
+      }
+      if (preselect) {
+        select.value = preselect;
+        showPreview(preselect);
+      }
+      select.addEventListener("change", function () { showPreview(select.value); });
+
+      /* ---------- inquiry type chips ---------- */
+      var typeChips = document.getElementById("type-chips");
+      var activeType = "Collection";
+      function setType(t) {
+        activeType = t;
+        typeChips.querySelectorAll("[data-type]").forEach(function (b) {
+          var on = b.getAttribute("data-type") === t;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
+      typeChips.querySelectorAll("[data-type]").forEach(function (b) {
+        b.addEventListener("click", function () { setType(b.getAttribute("data-type")); });
+      });
+      // deep-link types: ?type=bespoke | portfolio | trade
+      if (pretype === "bespoke") setType("Bespoke Commission");
+      else if (pretype === "portfolio") setType("Portfolio Request");
+      else if (pretype === "trade") setType("Trade / Interior Designer");
+
+      /* ---------- validation ---------- */
+      var rules = {
+        name: function (v) { return v.trim().length >= 2; },
+        email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+        phone: function (v) { return v.trim() === "" || /^[+\d][\d\s\-()]{6,19}$/.test(v.trim()); },
+        message: function (v) { return v.trim().length >= 10; }
+      };
+
+      function validateField(name, live) {
+        var wrap = form.querySelector('[data-field="' + name + '"]');
+        if (!wrap) return true;
+        var input = wrap.querySelector("input, textarea, select");
+        var ok = rules[name] ? rules[name](input.value) : true;
+        if (!live || input.value.trim() !== "" || wrap.dataset.touched === "1") {
+          wrap.classList.toggle("is-invalid", !ok);
+          wrap.classList.toggle("is-valid", ok && input.value.trim() !== "");
+        }
+        wrap.dataset.touched = "1";
+        return ok;
+      }
+
+      Object.keys(rules).forEach(function (name) {
+        var wrap = form.querySelector('[data-field="' + name + '"]');
+        if (!wrap) return;
+        var input = wrap.querySelector("input, textarea");
+        input.addEventListener("blur", function () { validateField(name, true); });
+        input.addEventListener("input", function () {
+          if (wrap.classList.contains("is-invalid")) validateField(name, true);
+        });
+      });
+
+      /* ---------- submit ---------- */
+      var errAlert = document.getElementById("alert-error");
+      var okAlert = document.getElementById("alert-success");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errAlert.classList.remove("is-visible");
+        okAlert.classList.remove("is-visible");
+
+        var fields = ["name", "email", "phone", "message"];
+        var invalid = fields.filter(function (n) { return !validateField(n, false); });
+
+        if (invalid.length) {
+          errAlert.textContent = "Please correct the highlighted field" + (invalid.length > 1 ? "s" : "") +
+            " before sending your inquiry.";
+          errAlert.classList.add("is-visible");
+          var firstWrap = form.querySelector('[data-field="' + invalid[0] + '"]');
+          var firstInput = firstWrap.querySelector("input, textarea");
+          firstInput.focus();
+          firstInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        var payload = {
+          type: activeType,
+          name: document.getElementById("f-name").value.trim(),
+          email: document.getElementById("f-email").value.trim(),
+          phone: document.getElementById("f-phone").value.trim(),
+          product: select.value,
+          message: document.getElementById("f-message").value.trim(),
+          at: new Date().toISOString()
+        };
+        try {
+          var log = JSON.parse(localStorage.getItem("loom_inquiries") || "[]");
+          log.push(payload);
+          localStorage.setItem("loom_inquiries", JSON.stringify(log));
+        } catch (err) { /* storage unavailable */ }
+
+        okAlert.textContent = "Thank you, " + payload.name +
+          ". Your " + payload.type.toLowerCase() + " inquiry has been received — a curator will reply to " +
+          payload.email + " within two working days.";
+        okAlert.classList.add("is-visible");
+        okAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        form.reset();
+        form.querySelectorAll(".field").forEach(function (f) {
+          f.classList.remove("is-invalid", "is-valid");
+          delete f.dataset.touched;
+        });
+        setType("Collection");
+        if (preselect) { select.value = preselect; showPreview(preselect); }
+      });
+
+      /* ---------- portfolio CTA ---------- */
+      document.getElementById("portfolio-cta").addEventListener("click", function () {
+        setType("Portfolio Request");
+        document.getElementById("f-message").focus();
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.LOOM.toast("Portfolio request selected — tell us where to send it");
+      });
+    };
+  </script>
+</body>
+</html>

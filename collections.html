@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Loom Rugs | Our Collections</title>
+  <meta name="description" content="Explore Loom Rugs collections — handloom, hand knotted, hand tufted, silk, jute and flatweave masterpieces, filterable and sortable." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md overflow-x-hidden">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="pt-32 pb-section-gap">
+    <!-- ═══════════ HERO TITLE ═══════════ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-16 md:mb-24">
+      <div class="grid md:grid-cols-12 gap-gutter">
+        <div class="md:col-start-2 md:col-span-9">
+          <span class="kicker block mb-6" data-reveal>Discovery</span>
+          <h1 class="display-xl mb-8" data-reveal style="--d:100ms">Our <em>Collections</em></h1>
+          <div class="rule mb-8" data-reveal style="--d:180ms"></div>
+          <p class="lede" data-reveal style="--d:240ms">
+            Six weaving traditions, one standard of excellence — from centuries-old knotting
+            techniques to contemporary flatweaves, all crafted with sustainable artisanal integrity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CATEGORY GRID ═══════════ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto" id="categories">
+      <div class="flex items-end justify-between mb-10" data-reveal>
+        <span class="kicker">01 — By Craft</span>
+        <span class="count-note" id="cat-count"></span>
+      </div>
+      <div id="category-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-6">
+        <!-- rendered by initPage -->
+      </div>
+    </section>
+
+    <!-- ═══════════ PRODUCTS ═══════════ -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-section-gap" id="products">
+      <div class="border-t border-outline-variant/40 pt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14" data-reveal>
+        <div>
+          <span class="kicker block mb-5">02 — The Archive</span>
+          <h2 class="display-lg">All <em>Masterpieces</em></h2>
+          <p class="count-note mt-4" id="result-count" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 lg:gap-10">
+          <div id="filter-chips" class="flex flex-wrap gap-3" role="group" aria-label="Filter by collection">
+            <!-- rendered by initPage -->
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <label class="count-note" for="sort-select">Sort</label>
+            <select id="sort-select" class="sort-select" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price — Low to High</option>
+              <option value="price-desc">Price — High to Low</option>
+              <option value="name">Name — A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-14">
+        <!-- rendered by initPage -->
+      </div>
+
+      <div id="empty-state" class="hidden text-center py-24 border border-outline-variant/40">
+        <span class="material-symbols-outlined text-5xl text-outline-variant mb-6">inventory_2</span>
+        <h3 class="display-md mb-4">No pieces in this collection</h3>
+        <p class="body-copy mb-10 mx-auto max-w-md">The archive is being curated. Explore every masterpiece instead, or commission a bespoke piece.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <button class="btn btn--solid" data-show-all>Show All Pieces<span class="material-symbols-outlined">arrow_forward</span></button>
+          <a class="btn btn--ghost" href="inquiry.html?type=bespoke">Commission a Piece</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ NEWSLETTER CTA ═══════════ -->
+    <section class="mt-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="bg-primary p-12 md:p-24 grid md:grid-cols-12 gap-10 items-center on-dark" data-reveal>
+        <div class="md:col-span-6">
+          <span class="kicker kicker--light block mb-6">The Ledger</span>
+          <h2 class="display-lg text-white mb-6">Refined <em>Selection</em></h2>
+          <p class="lede lede--light">Our curators can help you find or commission the perfect piece for your space.</p>
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <form class="flex flex-col sm:flex-row gap-4" data-newsletter novalidate>
+            <div class="flex-1">
+              <label class="sr-only block mb-2" for="ledger-email" style="position:absolute;left:-9999px">Email</label>
+              <input id="ledger-email" class="bg-transparent border-0 border-b border-primary-fixed-dim/30 text-on-primary placeholder:text-primary-fixed-dim/50 focus:ring-0 focus:border-on-primary transition-all w-full px-0 py-3" placeholder="Your email for our ledger" type="email" required />
+            </div>
+            <button class="btn btn--light" type="submit">Join</button>
+            <p class="form-note text-primary-fixed-dim/70" data-nl-status role="status" aria-live="polite"></p>
+          </form>
+          <div class="flex flex-wrap gap-4 mt-10">
+            <a class="link-sweep link-sweep--light" href="inquiry.html">Speak to a Curator<span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    window.initPage = function () {
+      var data = window.LOOM.data;
+      var grid = document.getElementById("category-grid");
+      var chips = document.getElementById("filter-chips");
+      var products = document.getElementById("product-grid");
+      var empty = document.getElementById("empty-state");
+      var countEl = document.getElementById("result-count");
+      var catCount = document.getElementById("cat-count");
+      var sortSel = document.getElementById("sort-select");
+
+      var state = {
+        cat: new URLSearchParams(location.search).get("cat") || "all",
+        sort: "featured"
+      };
+      if (!data.categories.some(function (c) { return c.id === state.cat; }) && state.cat !== "all") {
+        state.cat = "all";
+      }
+
+      /* ---------- Category tiles (asymmetric editorial grid) ---------- */
+      if (grid) {
+        var spans = [
+          "md:col-span-7 h-[400px] md:h-[560px]",   // featured
+          "md:col-span-5 h-[400px] md:h-[560px]",
+          "md:col-span-4 h-[380px] md:h-[440px]",
+          "md:col-span-4 h-[380px] md:h-[440px]",
+          "md:col-span-4 h-[380px] md:h-[440px]",
+          "md:col-span-12 h-[320px] md:h-[420px]"
+        ];
+        grid.innerHTML = data.categories.map(function (c, i) {
+          return window.LOOM.categoryTile(c, i, spans[i] || "md:col-span-4 h-[400px]");
+        }).join("");
+        if (catCount) catCount.textContent = data.categories.length + " collections";
+
+        // Category tile click → filter products (SPA-style, keeps URL in sync)
+        grid.addEventListener("click", function (e) {
+          var tile = e.target.closest("a.cat-tile");
+          if (!tile) return;
+          e.preventDefault();
+          var href = tile.getAttribute("href") || "";
+          var cat = (href.split("cat=")[1] || "").split("&")[0];
+          applyFilter(cat || "all", true);
+        });
+      }
+
+      /* ---------- Filter chips (with counts) ---------- */
+      function buildChips() {
+        var list = [{ id: "all", name: "All" }].concat(data.categories);
+        chips.innerHTML = list.map(function (c) {
+          var n = c.id === "all"
+            ? data.products.length
+            : data.products.filter(function (p) { return p.category === c.id; }).length;
+          var active = c.id === state.cat;
+          return '<button class="chip' + (active ? " is-active" : "") + '" data-filter="' + c.id + '"' +
+            ' aria-pressed="' + active + '">' + c.name + " <sup>" + n + "</sup></button>";
+        }).join("");
+        chips.querySelectorAll("[data-filter]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            applyFilter(b.getAttribute("data-filter"), false);
+          });
+        });
+      }
+
+      function applyFilter(id, scroll) {
+        state.cat = id;
+        // keep URL shareable without reload
+        var url = id === "all" ? location.pathname : location.pathname + "?cat=" + id;
+        history.replaceState(null, "", url + "#products");
+        buildChips();
+        render();
+        if (scroll) {
+          document.getElementById("products").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      /* ---------- Sort + render ---------- */
+      function sortList(list) {
+        var l = list.slice();
+        if (state.sort === "price-asc") l.sort(function (a, b) { return a.price - b.price; });
+        else if (state.sort === "price-desc") l.sort(function (a, b) { return b.price - a.price; });
+        else if (state.sort === "name") l.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        return l; // featured = data order
+      }
+
+      function render() {
+        var filtered = data.products.filter(function (p) {
+          return state.cat === "all" || p.category === state.cat;
+        });
+        var list = sortList(filtered);
+
+        products.innerHTML = list.map(function (p, i) {
+          return window.LOOM.productCard(p, { delay: Math.min(i, 7) * 70 });
+        }).join("");
+
+        var catName = state.cat === "all" ? "all collections"
+          : window.LOOM.categoryById(state.cat).name;
+        countEl.textContent = "Showing " + list.length + " of " + data.products.length +
+          " pieces · " + catName;
+        empty.classList.toggle("hidden", list.length > 0);
+        products.classList.toggle("hidden", list.length === 0);
+
+        window.LOOM.reveal(products);
+      }
+
+      sortSel.addEventListener("change", function () {
+        state.sort = sortSel.value;
+        render();
+      });
+
+      empty.querySelector("[data-show-all]").addEventListener("click", function () {
+        applyFilter("all", true);
+      });
+
+      buildChips();
+      render();
+    };
+  </script>
+</body>
+</html>
